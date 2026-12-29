@@ -1,0 +1,38 @@
+{
+  "defaultTheme": "cloudbreaker-evening",
+  "defaultThemeSetAt": "2026-12-29T13:15:19.840Z",
+  "idleCompaction": "onReturn",
+  "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
+  "githubStarPromptDismissed": true,
+  "providerModelPreferences": {
+    "pi": {
+      "hiddenModels": [
+        "deepseek/deepseek-v4-pro",
+        "default"
+      ],
+      "modelOrder": []
+    }
+  },
+  "providerInstances": {
+    "antigravity": {
+      "driver": "antigravity",
+      "enabled": true,
+      "usageAccess": "allowed"
+    },
+    "codex": {
+      "driver": "codex",
+      "usageAccess": "allowed"
+    },
+    "claudeAgent": {
+      "driver": "claudeAgent",
+      "enabled": true,
+      "usageAccess": "allowed"
+    },
+    "pi": {
+      "driver": "pi",
+      "enabled": true,
+      "usageAccess": "allowed"
+    }
+  }
+}

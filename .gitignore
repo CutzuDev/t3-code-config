@@ -1,0 +1,19 @@
+# Never commit secrets, databases, caches, or machine-specific state
+secrets/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+*.db
+*.log
+*.bak
+connection-catalog.json
+server-runtime.json
+shell-environment-cache.json
+anonymous-id
+environment-id
+desktop-host-scope
+usage-*.json
+model-manifest.json
+.DS_Store
+Thumbs.db

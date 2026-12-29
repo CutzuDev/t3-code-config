@@ -1,0 +1,9 @@
+{
+  "mainWindowBounds": {
+    "x": 1025,
+    "y": 0,
+    "width": 2048,
+    "height": 1152
+  },
+  "serverExposureMode": "network-accessible"
+}
