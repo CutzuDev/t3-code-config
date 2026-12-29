@@ -14,7 +14,7 @@ Paste the matching prompt below into **T3 Code**, **Claude Code**, **Codex**, **
 Set up my full T3 Code + Pi + Vercel Token Pass + global skills environment on this machine using my repos (never ask me to paste API keys in plain chat — use `request_secret` with `delivery: "file"` or interactive login, and never print any secret):
 
 1. T3 Code Config & Theme:
-   - Clone (or `git pull --ff-only`) private repo `CutzuDev/t3-code-config` into `~/.local/share/t3-code-config` (using `gh repo clone CutzuDev/t3-code-config ~/.local/share/t3-code-config`).
+   - Clone (or `git pull --ff-only`) `https://github.com/CutzuDev/t3-code-config` into `~/.local/share/t3-code-config` (using `git clone https://github.com/CutzuDev/t3-code-config.git ~/.local/share/t3-code-config` or `gh repo clone CutzuDev/t3-code-config ~/.local/share/t3-code-config`).
    - Run the OS installer:
      - macOS: `~/.local/share/t3-code-config/install.sh`
      - Windows (PowerShell): `& "$HOME\.local\share\t3-code-config\install.ps1"`
@@ -91,12 +91,12 @@ Set up my full Linux T3 Code + Pi + Vercel Token Pass + skills (`vercel-token-pa
 
 - **macOS / Linux:**
   ```bash
-  gh repo clone CutzuDev/t3-code-config ~/.local/share/t3-code-config
+  git clone https://github.com/CutzuDev/t3-code-config.git ~/.local/share/t3-code-config
   ~/.local/share/t3-code-config/install.sh
   ```
 - **Windows (PowerShell):**
   ```powershell
-  gh repo clone CutzuDev/t3-code-config "$HOME\.local\share\t3-code-config"
+  git clone https://github.com/CutzuDev/t3-code-config.git "$HOME\.local\share\t3-code-config"
   & "$HOME\.local\share\t3-code-config\install.ps1"
   ```
 

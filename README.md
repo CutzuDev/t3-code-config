@@ -22,7 +22,7 @@ Personal **T3 Code** configuration backup and full-stack bootstrap guide (custom
 ### macOS / Linux
 
 ```bash
-gh repo clone CutzuDev/t3-code-config ~/.local/share/t3-code-config
+git clone https://github.com/CutzuDev/t3-code-config.git ~/.local/share/t3-code-config
 cd ~/.local/share/t3-code-config
 ./install.sh
 # Optional flags:
@@ -33,7 +33,7 @@ cd ~/.local/share/t3-code-config
 ### Windows (PowerShell)
 
 ```powershell
-gh repo clone CutzuDev/t3-code-config "$HOME\.local\share\t3-code-config"
+git clone https://github.com/CutzuDev/t3-code-config.git "$HOME\.local\share\t3-code-config"
 & "$HOME\.local\share\t3-code-config\install.ps1"
 # Optional flags:
 #   & "$HOME\.local\share\t3-code-config\install.ps1" -ThemesOnly
