@@ -27,13 +27,22 @@ Set up my full T3 Code + Pi + Vercel Token Pass + global skills environment on t
    - Remove `"vercel-ai-gateway"` from `auth.json` if present so the 300+ non-Token-Pass gateway models stay hidden.
    - Verify with `pi --list-models` that only `vercel-token-pass/*` (9 models) + any existing direct providers (e.g. `deepseek`) appear.
 
-3. Global Skills (`vercel-token-pass`, plus `awake` & `fan` on macOS):
+3. Global Skills (`vercel-token-pass` + `browser-use`, plus `awake` & `fan` on macOS):
    - Clone (or `git pull --ff-only`) `https://github.com/CutzuDev/agent-skills` into `~/.local/share/agent-skills`.
    - Run `~/.local/share/agent-skills/install.sh` (macOS) or `& "$HOME\.local\share\agent-skills\install.ps1"` (Windows).
    - Confirm links exist for all detected harnesses: Antigravity (`~/.gemini/config/skills/` + `~/.t3/userdata/providers/antigravity/*/config/skills.json`), Claude Code (`~/.claude/skills/`), Codex (`~/.codex/skills/`), and Pi / Shared Agents (`~/.agents/skills/`).
 
-4. Verify (read-only, no secrets printed):
+4. Desktop Playwright MCP (`playwright-edge` via Browser Extension):
+   - Check if `playwright-edge` is already registered in T3 Code (`t3_mcp_servers_read`) and in Pi (`~/.pi/agent/mcp.json`).
+   - If missing, ask me for my **Playwright MCP Bridge extension token** via `request_secret` (`secretRef` for T3 Code, or `delivery: "file"` for Pi — never in plain chat) and register `playwright-edge`:
+     - **macOS:** `command: "npx"`, `args: ["-y", "@playwright/mcp@latest", "--extension", "--browser=msedge", "--background", "--close-tabs-on-disconnect"]`
+     - **Windows:** `command: "cmd"`, `args: ["/c", "npx", "-y", "@playwright/mcp@latest", "--extension", "--browser=msedge", "--background", "--close-tabs-on-disconnect"]`
+     - **Env:** `PLAYWRIGHT_MCP_EXTENSION_TOKEN`
+     - Configure it in **both** T3 Code (via `t3_mcp_server_update`) **and** Pi (`~/.pi/agent/mcp.json`, `"exposure": "deferred"`).
+
+5. Verify (read-only, no secrets printed):
    - Run `node ~/.agents/skills/vercel-token-pass/scripts/token_pass_usage.mjs status` and display the `[█···]` usage bars.
+   - Run `pi mcp list` to verify `playwright-edge` connects cleanly (requires Edge + Playwright MCP Bridge extension open).
    - On macOS, also run `python3 ~/.agents/skills/awake/scripts/caffeinate_ctl.py status` and `python3 ~/.agents/skills/fan/scripts/fan_ctl.py status`.
    - Report status per component and remind me if any T3 Code provider toggles (`Pi`, `Antigravity`) need enabling in T3 Settings.
 ```
@@ -123,7 +132,7 @@ All skills live in https://github.com/CutzuDev/agent-skills:
 | Skill | Platforms | Purpose |
 | :--- | :--- | :--- |
 | `vercel-token-pass` | macOS, Linux, Windows | Live Token Pass monthly pool & 5-hour window meter with `[█···]` bars |
-| `browser-use` | Linux (headed browser hosts) | Persistent Edge/Chromium CDP + noVNC + Playwright MCP workflow, health & 1080p recording |
+| `browser-use` | macOS, Linux, Windows | Persistent Edge/Chromium via Playwright MCP (extension on desktop; CDP + noVNC + 1080p recording on Linux) |
 | `awake` | macOS | Detached `caffeinate` + display brightness control |
 | `fan` | macOS | AppleSMC fan RPM/percentage/auto control |
 
@@ -141,9 +150,36 @@ git clone https://github.com/CutzuDev/agent-skills.git "$HOME\.local\share\agent
 & "$HOME\.local\share\agent-skills\install.ps1"
 ```
 
-### D. Playwright MCP Wiring for Pi (Important!)
+### D. Playwright MCP Wiring for T3 Code & Pi (Desktop + Linux)
 
-T3 Code injects its global `mcpServers` into Claude, Codex, and Antigravity, **but Pi reads its own user-level `~/.pi/agent/mcp.json`**. On Linux browser hosts, add the matching entry to `~/.pi/agent/mcp.json` (`chmod 600`) with `"exposure": "deferred"`:
+T3 Code injects its global `mcpServers` into Claude, Codex, and Antigravity, **but Pi reads its own user-level `~/.pi/agent/mcp.json`**. Configure the Playwright MCP server in **both** T3 Code (via `t3_mcp_server_update`) and `~/.pi/agent/mcp.json` (`chmod 600` on macOS/Linux) with `"exposure": "deferred"`:
+
+**Windows & macOS Desktop (Playwright MCP Bridge extension in Edge):**
+```json
+{
+  "mcpServers": {
+    "playwright-edge": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--extension",
+        "--browser=msedge",
+        "--background",
+        "--close-tabs-on-disconnect"
+      ],
+      "env": {
+        "PLAYWRIGHT_MCP_EXTENSION_TOKEN": "${PLAYWRIGHT_MCP_EXTENSION_TOKEN}"
+      },
+      "exposure": "deferred",
+      "description": "Control desktop Microsoft Edge via the Playwright MCP Bridge extension."
+    }
+  }
+}
+```
+*(On Windows, use `"command": "cmd"` and prepend `"/c"` to `"args"` before `"npx"`.)*
+
+**Linux Headless Browser Hosts (CDP `127.0.0.1:9222` + `:99`):**
 
 ```json
 {
