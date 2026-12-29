@@ -34,10 +34,11 @@ Set up my full T3 Code + Pi + Vercel Token Pass + global skills environment on t
 
 4. Desktop Playwright MCP (`playwright-edge` via Browser Extension):
    - Check if `playwright-edge` is already registered in T3 Code (`t3_mcp_servers_read`) and in Pi (`~/.pi/agent/mcp.json`).
-   - If missing, ask me for my **Playwright MCP Bridge extension token** via `request_secret` (`secretRef` for T3 Code, or `delivery: "file"` for Pi — never in plain chat) and register `playwright-edge`:
+   - If missing, ask me for my **Playwright MCP Bridge extension token** via `request_secret` (`secretRef` for T3 Code, or `delivery: "file"` for Pi — never in plain chat). **Important:** the Edge extension's copy button copies `PLAYWRIGHT_MCP_EXTENSION_TOKEN=<token>` — always strip any leading `PLAYWRIGHT_MCP_EXTENSION_TOKEN=` prefix so ONLY the bare token value is stored (otherwise Edge rejects it as an invalid token and times out after 30s).
+   - Register `playwright-edge`:
      - **macOS:** `command: "npx"`, `args: ["-y", "@playwright/mcp@latest", "--extension", "--browser=msedge", "--background", "--close-tabs-on-disconnect"]`
      - **Windows:** `command: "cmd"`, `args: ["/c", "npx", "-y", "@playwright/mcp@latest", "--extension", "--browser=msedge", "--background", "--close-tabs-on-disconnect"]`
-     - **Env:** `PLAYWRIGHT_MCP_EXTENSION_TOKEN`
+     - **Env:** `PLAYWRIGHT_MCP_EXTENSION_TOKEN` (bare token value only)
      - Configure it in **both** T3 Code (via `t3_mcp_server_update`) **and** Pi (`~/.pi/agent/mcp.json`, `"exposure": "deferred"`).
 
 5. Verify (read-only, no secrets printed):
@@ -177,7 +178,7 @@ T3 Code injects its global `mcpServers` into Claude, Codex, and Antigravity, **b
   }
 }
 ```
-*(On Windows, use `"command": "cmd"` and prepend `"/c"` to `"args"` before `"npx"`.)*
+*(On Windows, use `"command": "cmd"` and prepend `"/c"` to `"args"` before `"npx"`. When copying the token from the Edge Playwright MCP Bridge extension, strip any leading `PLAYWRIGHT_MCP_EXTENSION_TOKEN=` prefix—store ONLY the bare token value after `=`, or Edge will reject it as an invalid token and time out after 30s.)*
 
 **Linux Headless Browser Hosts (CDP `127.0.0.1:9222` + `:99`):**
 
